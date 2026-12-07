@@ -1,607 +1,418 @@
-
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4eee2">
-<title>As nossas Villas | Paraíso Villas & Spa</title>
-
-<style>
-:root{
-  --cream:#f4eee2;
-  --terracotta:#ad704d;
-  --terracotta-hover:#965d3e;
-  --text:#252321;
-  --brown:#392719;
-  --muted:#76533b;
-  --line:#d3b79c;
-}
-
-*{box-sizing:border-box}
-
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--cream);
-  color:var(--text);
-  text-align:center;
-  margin:0;
-  min-height:100vh;
-  padding:0 22px 40px;
-}
-
-a{color:inherit}
-
-.page{
-  width:100%;
-  max-width:900px;
-  margin:0 auto;
-  padding-top:35px;
-}
-
-.logo{
-  display:block;
-  width:min(100%,420px);
-  height:auto;
-  margin:0 auto 12px;
-  mix-blend-mode:multiply;
-}
-
-.kicker{
-  font-size:13px;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-  color:var(--muted);
-  margin:0 0 8px;
-}
-
-h1{
-  font-size:clamp(30px,5vw,46px);
-  color:var(--brown);
-  margin:8px 0 12px;
-}
-
-h2{
-  font-size:clamp(21px,3vw,28px);
-  color:var(--brown);
-  margin:0 0 10px;
-}
-
-.lead{
-  font-size:clamp(16px,2.2vw,20px);
-  line-height:1.55;
-  color:#594435;
-  max-width:680px;
-  margin:0 auto;
-}
-
-.back{
-  display:inline-block;
-  margin:8px auto 22px;
-  padding:12px 18px;
-  background:#555;
-  color:white;
-  text-decoration:none;
-  border-radius:7px;
-}
-
-.back:hover{background:#3d3d3d}
-
-/* SECÇÕES DAS VILLAS */
-
-.villa-section{
-  max-width:780px;
-  margin:42px auto;
-  text-align:left;
-}
-
-.villa-heading{
-  text-align:center;
-  margin-bottom:18px;
-}
-
-.villa-heading h2{margin-bottom:8px}
-
-.villa-heading p{
-  color:var(--muted);
-  line-height:1.6;
-  margin:0 auto;
-  max-width:600px;
-}
-
-/* CARROSSEL */
-
-.carousel{
-  position:relative;
-  overflow:hidden;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:#e8dccb;
-  box-shadow:0 3px 12px rgb(57 39 25 / 8%);
-}
-
-.carousel-track{
-  display:flex;
-  transition:transform .35s ease;
-}
-
-.slide{
-  flex:0 0 100%;
-  width:100%;
-  aspect-ratio:16/10;
-  position:relative;
-  background:#e8dccb;
-}
-
-.slide img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.image-placeholder{
-  position:absolute;
-  inset:0;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  gap:10px;
-  padding:20px;
-  text-align:center;
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.5;
-}
-
-.image-placeholder .symbol{font-size:38px}
-
-.carousel-arrow{
-  position:absolute;
-  top:50%;
-  transform:translateY(-50%);
-  width:43px;
-  height:43px;
-  border:0;
-  border-radius:50%;
-  background:rgba(244,238,226,.94);
-  color:var(--brown);
-  font-size:25px;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-shadow:0 2px 8px rgb(0 0 0 / 12%);
-  z-index:2;
-}
-
-.carousel-arrow:hover{
-  background:var(--terracotta);
-  color:white;
-}
-
-.carousel-arrow:focus-visible,
-.dot:focus-visible{
-  outline:3px solid var(--brown);
-  outline-offset:3px;
-}
-
-.carousel-arrow.prev{left:13px}
-.carousel-arrow.next{right:13px}
-
-.carousel-footer{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:15px;
-  padding:14px;
-  background:rgba(255,255,255,.25);
-}
-
-.carousel-count{
-  font-size:13px;
-  color:var(--muted);
-  min-width:65px;
-  text-align:center;
-}
-
-.dots{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-.dot{
-  width:8px;
-  height:8px;
-  padding:0;
-  border:0;
-  border-radius:50%;
-  background:#c8ad91;
-  cursor:pointer;
-}
-
-.dot.active{
-  background:var(--terracotta);
-  transform:scale(1.3);
-}
-
-/* CONTACTO */
-
-.contact-card{
-  max-width:650px;
-  margin:42px auto 0;
-  padding:25px 20px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:rgba(255,255,255,.18);
-}
-
-.contact-card p{
-  line-height:1.6;
-  color:#594435;
-}
-
-.btn{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:7px;
-  text-decoration:none;
-  background:var(--terracotta);
-  color:#21150f;
-  border-radius:12px;
-  padding:18px 16px;
-  min-height:90px;
-  font-size:18px;
-  font-weight:600;
-  transition:background .15s ease;
-}
-
-.btn:hover{
-  background:var(--terracotta-hover);
-  color:#fffaf5;
-}
-
-.note{
-  font-size:13px;
-  line-height:1.5;
-  color:var(--muted);
-  margin-top:25px;
-}
-
-@media(max-width:560px){
-  body{padding:0 16px 28px}
-  .page{padding-top:25px}
-  .logo{width:min(100%,330px)}
-  .villa-section{margin:34px auto}
-  .slide{aspect-ratio:4/3}
-  .carousel-arrow{
-    width:38px;
-    height:38px;
-  }
-  .carousel-arrow.prev{left:9px}
-  .carousel-arrow.next{right:9px}
-  .carousel-footer{gap:10px;padding:12px}
-  .contact-card{padding:22px 15px}
-}
-
-@media(prefers-reduced-motion:reduce){
-  .carousel-track{transition:none}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f4ea">
+  <meta name="description" content="As villas do Paraíso Villas & Spa. Alojamento rodeado de natureza, para escapadinhas a dois ou momentos em família.">
+  <title>As nossas Villas | Paraíso Villas &amp; Spa</title>
+  <link rel="icon" href="assets/img/logo-dark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body>
-<main class="page">
 
-  <img
-    class="logo"
-    src="logo-paraiso.png"
-    alt="Paraíso Villas & Spa"
-    onerror="this.style.display='none'"
-  >
-
-  <a class="back" href="index.html">
-    ← Voltar à página inicial
-  </a>
-
-  <p class="kicker">Paraíso Villas & Spa</p>
-
-  <h1>As nossas Villas</h1>
-
-  <p class="lead">
-    Descubra os nossos espaços de alojamento e encontre
-    a villa ideal para a sua estadia.
-  </p>
-
-  <!-- VILLAS T2 -->
-  <section class="villa-section">
-    <div class="villa-heading">
-      <h2>Villas T2</h2>
-      <p>
-        Mais espaço para partilhar momentos especiais
-        em família ou com amigos.
-      </p>
-    </div>
-
-    <div class="carousel" data-carousel="t2"
-         aria-label="Fotografias das Villas T2">
-      <div class="carousel-track"></div>
-      <button class="carousel-arrow prev" type="button"
-              aria-label="Fotografia anterior">‹</button>
-      <button class="carousel-arrow next" type="button"
-              aria-label="Fotografia seguinte">›</button>
-      <div class="carousel-footer">
-        <div class="dots"></div>
-        <span class="carousel-count" aria-live="polite">
-          A carregar...
-        </span>
-      </div>
-    </div>
-  </section>
-
-  <!-- VILLAS T1 -->
-  <section class="villa-section">
-    <div class="villa-heading">
-      <h2>Villas T1</h2>
-      <p>
-        Conforto e tranquilidade para uma estadia a dois
-        ou uma escapadinha.
-      </p>
-    </div>
-
-    <div class="carousel" data-carousel="t1"
-         aria-label="Fotografias das Villas T1">
-      <div class="carousel-track"></div>
-      <button class="carousel-arrow prev" type="button"
-              aria-label="Fotografia anterior">‹</button>
-      <button class="carousel-arrow next" type="button"
-              aria-label="Fotografia seguinte">›</button>
-      <div class="carousel-footer">
-        <div class="dots"></div>
-        <span class="carousel-count" aria-live="polite">
-          A carregar...
-        </span>
-      </div>
-    </div>
-  </section>
-
-  <!-- VILLAS T0 -->
-  <section class="villa-section">
-    <div class="villa-heading">
-      <h2>Villas T0</h2>
-      <p>
-        Um espaço acolhedor e funcional para desfrutar
-        de uma pausa.
-      </p>
-    </div>
-
-    <div class="carousel" data-carousel="t0"
-         aria-label="Fotografias das Villas T0">
-      <div class="carousel-track"></div>
-      <button class="carousel-arrow prev" type="button"
-              aria-label="Fotografia anterior">‹</button>
-      <button class="carousel-arrow next" type="button"
-              aria-label="Fotografia seguinte">›</button>
-      <div class="carousel-footer">
-        <div class="dots"></div>
-        <span class="carousel-count" aria-live="polite">
-          A carregar...
-        </span>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACTO -->
-  <section class="contact-card">
-    <h2>Informações e reservas</h2>
-    <p>
-      Para esclarecer dúvidas sobre as villas, a disponibilidade
-      ou estadias associadas a um evento, entre em contacto connosco.
-    </p>
-    <a class="btn" href="https://www.paraisovillas.pt/">
-      Reservar Agora!
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="index.html" aria-label="Paraíso Villas & Spa — página inicial">
+      <img class="brand-light" src="assets/img/logo-light.svg" alt="Paraíso Villas &amp; Spa">
+      <img class="brand-dark" src="assets/img/logo-dark.svg" alt="" aria-hidden="true">
     </a>
-  </section>
 
-  <p class="note">Pevidém · Guimarães</p>
+    <nav class="site-nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="eventos.html">Todos os eventos</a>
+      <a href="eventos-especiais/index.html">Eventos especiais</a>
+      <a class="btn btn--cream" href="#" data-agenda>Agende a sua reunião</a>
+    </nav>
 
-</main>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
 
-<script>
-/*
-  CONFIGURAÇÃO
-  Substitui pelos dados do teu repositório GitHub.
-*/
-const utilizador = "rececaoparaiso1995-spec";
-const repositorio = "eventos-qr";
-const ramo = "main";
+  <div class="mobile-backdrop" id="mobileBackdrop" data-open="false"></div>
 
-const pastas = {
-  t0: "imagens/villas-t0",
-  t1: "imagens/villas-t1",
-  t2: "imagens/villas-t2"
-};
+  <div class="mobile-nav" id="mobileNav" data-open="false" aria-label="Menu">
+    <nav class="mobile-nav__links" aria-label="Navegação móvel">
+      <a href="index.html">Início</a>
+      <a href="eventos.html">Todos os eventos</a>
+      <a href="eventos-especiais/index.html">Eventos especiais</a>
+      <a href="carta_rest.pdf" target="_blank" rel="noopener">Carta do restaurante</a>
+      <a href="carta_spa.pdf" target="_blank" rel="noopener">Carta do spa</a>
+      <a class="btn btn--outline" href="#" data-agenda>Agende a sua reunião</a>
+    </nav>
 
-const extensoesPermitidas = /\.(jpe?g|png|webp|avif)$/i;
+    <div class="mobile-nav__contact">
+      <strong>Contactos para eventos</strong>
+      <a href="mailto:eventos@paraisovillas.pt">eventos@paraisovillas.pt</a>
+      <a href="tel:+351912426598">+351 912 426 598</a>
+      <span>Pevidém · Guimarães</span>
+    </div>
+  </div>
 
-/* MOSTRAR UMA MENSAGEM NO CARROSSEL */
-function mostrarMensagem(carrossel, mensagem){
-  const track = carrossel.querySelector(".carousel-track");
-  const contador = carrossel.querySelector(".carousel-count");
+  <main>
 
-  track.innerHTML = "";
+    <section class="hero">
+      <img class="hero__media" src="assets/img/villas-tile.jpg" alt="Villa do Paraíso Villas &amp; Spa rodeada de natureza">
+      <div class="hero__inner">
+        <p class="kicker">Paraíso Villas &amp; Spa</p>
+        <h1>As nossas Villas</h1>
+        <p class="hero__lead">Villas rodeadas de natureza, pensadas para escapadinhas a dois ou momentos em família. Descansar, desligar e ficar mais um pouco.</p>
+        <div class="hero__actions">
+          <a class="btn btn--cream" href="https://www.paraisovillas.pt/pt/villas" target="_blank" rel="noopener">Conhecer no site</a>
+          <a class="btn btn--ghost" href="#" data-agenda>Agende a sua reunião</a>
+        </div>
+      </div>
+    </section>
 
-  const slide = document.createElement("div");
-  slide.className = "slide";
+    <section class="section">
+      <div class="container">
+        <div class="page-intro reveal" style="margin-bottom:clamp(2.5rem,5vw,4rem)">
+          <span class="kicker">Alojamento</span>
+          <h1 style="font-size:clamp(2.3rem,4.6vw,3.6rem)">Fique no Paraíso</h1>
+          <p>Três tipologias, o mesmo cuidado. Descubra os nossos espaços de alojamento e encontre a villa ideal para a sua estadia.</p>
+        </div>
 
-  const placeholder = document.createElement("div");
-  placeholder.className = "image-placeholder";
+        <div class="villa-list">
 
-  const simbolo = document.createElement("span");
-  simbolo.className = "symbol";
-  simbolo.textContent = "⌂";
+          <article class="villa reveal">
+            <div class="villa__info">
+              <span class="eyebrow">Tipologia</span>
+              <h2>Villas T2</h2>
+              <p>Mais espaço para partilhar momentos especiais em família ou com amigos.</p>
+              <ul class="villa__specs">
+                <li>2 Quartos</li>
+                <li>Cozinha</li>
+                <li>Natureza</li>
+              </ul>
+            </div>
+            <div class="carousel" data-carousel="t2" aria-label="Fotografias das Villas T2">
+              <div class="carousel-track"></div>
+              <button class="carousel-arrow prev" type="button" aria-label="Fotografia anterior">‹</button>
+              <button class="carousel-arrow next" type="button" aria-label="Fotografia seguinte">›</button>
+              <div class="carousel-footer">
+                <div class="dots"></div>
+                <span class="carousel-count" aria-live="polite">A carregar...</span>
+              </div>
+            </div>
+          </article>
 
-  const texto = document.createElement("span");
-  texto.textContent = mensagem;
+          <article class="villa reveal">
+            <div class="villa__info">
+              <span class="eyebrow">Tipologia</span>
+              <h2>Villas T1</h2>
+              <p>Conforto e tranquilidade para uma estadia a dois ou uma escapadinha.</p>
+              <ul class="villa__specs">
+                <li>1 Quarto</li>
+                <li>Espaço exterior</li>
+                <li>Natureza</li>
+              </ul>
+            </div>
+            <div class="carousel" data-carousel="t1" aria-label="Fotografias das Villas T1">
+              <div class="carousel-track"></div>
+              <button class="carousel-arrow prev" type="button" aria-label="Fotografia anterior">‹</button>
+              <button class="carousel-arrow next" type="button" aria-label="Fotografia seguinte">›</button>
+              <div class="carousel-footer">
+                <div class="dots"></div>
+                <span class="carousel-count" aria-live="polite">A carregar...</span>
+              </div>
+            </div>
+          </article>
 
-  placeholder.append(simbolo, texto);
-  slide.appendChild(placeholder);
-  track.appendChild(slide);
+          <article class="villa reveal">
+            <div class="villa__info">
+              <span class="eyebrow">Tipologia</span>
+              <h2>Villas T0</h2>
+              <p>Um espaço acolhedor e funcional para desfrutar de uma pausa.</p>
+              <ul class="villa__specs">
+                <li>Estúdio</li>
+                <li>Ideal para dois</li>
+                <li>Natureza</li>
+              </ul>
+            </div>
+            <div class="carousel" data-carousel="t0" aria-label="Fotografias das Villas T0">
+              <div class="carousel-track"></div>
+              <button class="carousel-arrow prev" type="button" aria-label="Fotografia anterior">‹</button>
+              <button class="carousel-arrow next" type="button" aria-label="Fotografia seguinte">›</button>
+              <div class="carousel-footer">
+                <div class="dots"></div>
+                <span class="carousel-count" aria-live="polite">A carregar...</span>
+              </div>
+            </div>
+          </article>
 
-  contador.textContent = "";
-  carrossel.querySelector(".dots").replaceChildren();
-  carrossel.querySelectorAll(".carousel-arrow").forEach(b => {
-    b.hidden = true;
-  });
-}
+        </div>
+      </div>
+    </section>
 
-/* CONSTRUIR O CARROSSEL */
-function criarCarrossel(carrossel, tipo, imagens){
-  const track = carrossel.querySelector(".carousel-track");
-  const dotsContainer = carrossel.querySelector(".dots");
-  const contador = carrossel.querySelector(".carousel-count");
-  const anterior = carrossel.querySelector(".prev");
-  const seguinte = carrossel.querySelector(".next");
+    <section class="contact-band">
+      <div class="contact-band__inner reveal">
+        <p class="kicker">Informações e reservas</p>
+        <h2>Fique mais um pouco</h2>
+        <p>Para esclarecer dúvidas sobre as villas, a disponibilidade ou estadias associadas a um evento, entre em contacto connosco.</p>
+        <a class="btn btn--cream" href="https://www.paraisovillas.pt/" target="_blank" rel="noopener">Reservar agora</a>
+        <div class="contact-meta">
+          <a href="mailto:eventos@paraisovillas.pt">eventos@paraisovillas.pt</a>
+          <a href="tel:+351912426598">+351 912 426 598</a>
+          <span>Pevidém · Guimarães</span>
+        </div>
+      </div>
+    </section>
 
-  track.replaceChildren();
-  dotsContainer.replaceChildren();
+  </main>
 
-  if(!imagens.length){
-    mostrarMensagem(carrossel, "Não existem fotografias nesta pasta.");
-    return;
-  }
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/img/logo-dark.svg" alt="Paraíso Villas &amp; Spa">
+        <p>Um lugar para ficar, respirar e estar presente. Villas, restaurante, spa e eventos num só refúgio.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/paraiso.villas/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Paraíso Villas & Spa">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/paraisorest1995villasspa/" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Paraíso Villas & Spa">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M13.5 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8z"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
 
-  let indice = 0;
+      <nav class="footer-col" aria-label="O Paraíso">
+        <strong>O Paraíso</strong>
+        <a href="index.html">Início</a>
+        <a href="eventos.html">Todos os eventos</a>
+        <a href="eventos-especiais/index.html">Eventos especiais</a>
+        <a href="carta_rest.pdf" target="_blank" rel="noopener">Restaurante</a>
+        <a href="carta_spa.pdf" target="_blank" rel="noopener">Health Club &amp; Spa</a>
+      </nav>
 
-  imagens.forEach((imagem, i) => {
-    const slide = document.createElement("div");
-    slide.className = "slide";
+      <nav class="footer-col" aria-label="Eventos">
+        <strong>Eventos</strong>
+        <a href="eventos.html#empresariais">Eventos empresariais</a>
+        <a href="eventos.html#celebracoes">Celebrações</a>
+        <a href="eventos.html#catering">Catering</a>
+        <a href="eventos.html#despedidas">Despedidas de solteira</a>
+        <a href="eventos.html#wellness">Wellness</a>
+      </nav>
 
-    const placeholder = document.createElement("div");
-    placeholder.className = "image-placeholder";
+      <div class="footer-col">
+        <strong>Contactos</strong>
+        <a href="tel:+351912426598">+351 912 426 598</a>
+        <a href="mailto:eventos@paraisovillas.pt">eventos@paraisovillas.pt</a>
+        <span>Pevidém · Guimarães</span>
+        <a href="#" data-agenda>Agende a sua reunião</a>
+      </div>
+    </div>
 
-    const simbolo = document.createElement("span");
-    simbolo.className = "symbol";
-    simbolo.textContent = "⌂";
+    <div class="footer-bottom">
+      <span>Empreendimento Turístico · RNET 1461</span>
+      <nav aria-label="Informação legal">
+        <a href="https://www.paraisovillas.pt/pt/politica-de-privacidade" target="_blank" rel="noopener">Política de Privacidade</a>
+        <a href="https://www.paraisovillas.pt/pt/termos-e-condicoes" target="_blank" rel="noopener">Termos e Condições</a>
+        <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener">Livro de Reclamações</a>
+      </nav>
+    </div>
+  </footer>
 
-    const texto = document.createElement("span");
-    texto.textContent = "A carregar fotografia...";
+  <script src="assets/js/site.js"></script>
+  <script>
+    /* Fotografias de cada tipologia — versões WebP otimizadas. */
+    const FOTOS = {
+      t2: [
+        "imagens/villas-t2/WAM00001.webp",
+        "imagens/villas-t2/WAM00016.webp",
+        "imagens/villas-t2/WAM00023.webp",
+        "imagens/villas-t2/WAM00032.webp",
+        "imagens/villas-t2/WAM00044.webp",
+        "imagens/villas-t2/WAM00048.webp",
+        "imagens/villas-t2/WAM00064.webp",
+        "imagens/villas-t2/WAM00099.webp"
+      ],
+      t1: [
+        "imagens/villas-t1/WAM00106.webp",
+        "imagens/villas-t1/WAM00110.webp",
+        "imagens/villas-t1/WAM00114.webp",
+        "imagens/villas-t1/WAM00118.webp",
+        "imagens/villas-t1/WAM00122.webp",
+        "imagens/villas-t1/WAM00127.webp",
+        "imagens/villas-t1/WAM00133.webp",
+        "imagens/villas-t1/WAM00136.webp",
+        "imagens/villas-t1/WAM00140.webp"
+      ],
+      t0: [
+        "imagens/villas-t0/t0-1.webp",
+        "imagens/villas-t0/WAM00001.webp",
+        "imagens/villas-t0/WAM00002.webp",
+        "imagens/villas-t0/WAM00144.webp",
+        "imagens/villas-t0/WAM00158.webp",
+        "imagens/villas-t0/WAM00162.webp",
+        "imagens/villas-t0/WAM00166.webp",
+        "imagens/villas-t0/WAM00170.webp",
+        "imagens/villas-t0/WAM00172.webp",
+        "imagens/villas-t0/WAM00175.webp"
+      ]
+    };
 
-    placeholder.append(simbolo, texto);
+    function mostrarMensagem(carrossel, mensagem) {
+      const track = carrossel.querySelector(".carousel-track");
+      const contador = carrossel.querySelector(".carousel-count");
 
-    const img = document.createElement("img");
-    img.src = imagem;
-    img.alt = `Villa ${tipo.toUpperCase()} — fotografia ${i + 1}`;
-    img.loading = i === 0 ? "eager" : "lazy";
-    img.decoding = "async";
+      track.innerHTML = "";
 
-    img.addEventListener("load", () => {
-      placeholder.remove();
-    });
+      const slide = document.createElement("div");
+      slide.className = "slide";
 
-    img.addEventListener("error", () => {
-      img.remove();
-      texto.textContent = "Não foi possível carregar esta fotografia.";
-    });
+      const placeholder = document.createElement("div");
+      placeholder.className = "image-placeholder";
+      placeholder.innerHTML = '<span class="symbol" aria-hidden="true">⌂</span><span></span>';
+      placeholder.querySelector("span:last-child").textContent = mensagem;
 
-    slide.append(img, placeholder);
-    track.appendChild(slide);
+      slide.appendChild(placeholder);
+      track.appendChild(slide);
 
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "dot";
-    dot.setAttribute("aria-label", `Ver fotografia ${i + 1}`);
-    dot.addEventListener("click", () => mostrar(i));
+      contador.textContent = "";
+      carrossel.querySelector(".dots").replaceChildren();
+      carrossel.querySelectorAll(".carousel-arrow").forEach((botao) => {
+        botao.hidden = true;
+      });
+    }
 
-    dotsContainer.appendChild(dot);
-  });
+    function criarCarrossel(carrossel, tipo, imagens) {
+      const track = carrossel.querySelector(".carousel-track");
+      const dotsContainer = carrossel.querySelector(".dots");
+      const contador = carrossel.querySelector(".carousel-count");
+      const anterior = carrossel.querySelector(".prev");
+      const seguinte = carrossel.querySelector(".next");
 
-  const slides = [...track.children];
-  const dots = [...dotsContainer.children];
+      track.replaceChildren();
+      dotsContainer.replaceChildren();
 
-  function mostrar(n){
-    indice = (n + slides.length) % slides.length;
-
-    track.style.transform = `translateX(-${indice * 100}%)`;
-
-    dots.forEach((dot, i) => {
-      dot.classList.toggle("active", i === indice);
-
-      if(i === indice){
-        dot.setAttribute("aria-current", "true");
-      }else{
-        dot.removeAttribute("aria-current");
+      if (!imagens.length) {
+        mostrarMensagem(carrossel, "Não existem fotografias nesta pasta.");
+        return;
       }
+
+      let indice = 0;
+      let ativo = false;
+
+      imagens.forEach((imagem, i) => {
+        const slide = document.createElement("div");
+        slide.className = "slide";
+
+        const placeholder = document.createElement("div");
+        placeholder.className = "image-placeholder";
+        placeholder.innerHTML = '<span class="symbol" aria-hidden="true">⌂</span><span>A carregar fotografia...</span>';
+
+        const img = document.createElement("img");
+        img.alt = "Villa " + tipo.toUpperCase() + " — fotografia " + (i + 1);
+        img.decoding = "async";
+
+        img.addEventListener("load", () => {
+          img.classList.add("is-loaded");
+          placeholder.remove();
+        });
+
+        img.addEventListener("error", () => {
+          img.remove();
+          placeholder.querySelector("span:last-child").textContent = "Não foi possível carregar esta fotografia.";
+        });
+
+        slide.append(img, placeholder);
+        track.appendChild(slide);
+
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot";
+        dot.setAttribute("aria-label", "Ver fotografia " + (i + 1));
+        dot.addEventListener("click", () => mostrar(i));
+        dotsContainer.appendChild(dot);
+      });
+
+      const slides = [...track.children];
+      const dots = [...dotsContainer.children];
+      const imagensSlides = [...track.querySelectorAll("img")];
+
+      /* Carrega a imagem pedida e as vizinhas, para a navegação ser fluida. */
+      function carregar(n) {
+        const i = (n + slides.length) % slides.length;
+        const img = imagensSlides[i];
+
+        if (img && !img.getAttribute("src")) {
+          img.src = imagens[i];
+          img.fetchPriority = i === indice ? "high" : "low";
+        }
+      }
+
+      function carregarPerto() {
+        carregar(indice);
+        carregar(indice + 1);
+        carregar(indice - 1);
+      }
+
+      function mostrar(n) {
+        indice = (n + slides.length) % slides.length;
+        track.style.transform = "translateX(-" + indice * 100 + "%)";
+
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("active", i === indice);
+          if (i === indice) {
+            dot.setAttribute("aria-current", "true");
+          } else {
+            dot.removeAttribute("aria-current");
+          }
+        });
+
+        contador.textContent = indice + 1 + " / " + slides.length;
+
+        if (ativo) carregarPerto();
+      }
+
+      /* Só descarrega fotos quando o carrossel se aproxima do ecrã. */
+      function ativar() {
+        if (ativo) return;
+        ativo = true;
+        carregarPerto();
+      }
+
+      anterior.onclick = () => mostrar(indice - 1);
+      seguinte.onclick = () => mostrar(indice + 1);
+
+      anterior.addEventListener("pointerenter", () => carregar(indice - 1));
+      seguinte.addEventListener("pointerenter", () => carregar(indice + 1));
+      anterior.addEventListener("focus", () => carregar(indice - 1));
+      seguinte.addEventListener("focus", () => carregar(indice + 1));
+
+      anterior.hidden = slides.length <= 1;
+      seguinte.hidden = slides.length <= 1;
+      dotsContainer.hidden = slides.length <= 1;
+
+      mostrar(0);
+
+      if ("IntersectionObserver" in window) {
+        const observador = new IntersectionObserver(
+          (entradas) => {
+            if (entradas.some((entrada) => entrada.isIntersecting)) {
+              ativar();
+              observador.disconnect();
+            }
+          },
+          { rootMargin: "300px 0px" }
+        );
+
+        observador.observe(carrossel);
+      } else {
+        ativar();
+      }
+    }
+
+    document.querySelectorAll(".carousel").forEach((carrossel) => {
+      const tipo = carrossel.dataset.carousel;
+      criarCarrossel(carrossel, tipo, FOTOS[tipo] || []);
     });
-
-    contador.textContent = `${indice + 1} / ${slides.length}`;
-  }
-
-  anterior.onclick = () => mostrar(indice - 1);
-  seguinte.onclick = () => mostrar(indice + 1);
-
-  anterior.hidden = slides.length <= 1;
-  seguinte.hidden = slides.length <= 1;
-  dotsContainer.hidden = slides.length <= 1;
-
-  mostrar(0);
-}
-
-/* DESCOBRIR AUTOMATICAMENTE AS FOTOGRAFIAS NO GITHUB */
-async function carregarImagens(carrossel, tipo, pasta){
-  const contador = carrossel.querySelector(".carousel-count");
-
-  try{
-    const url =
-      `https://api.github.com/repos/${encodeURIComponent(utilizador)}` +
-      `/${encodeURIComponent(repositorio)}/contents/${pasta}` +
-      `?ref=${encodeURIComponent(ramo)}`;
-
-    const resposta = await fetch(url);
-
-    if(!resposta.ok){
-      throw new Error(`Erro HTTP ${resposta.status}`);
-    }
-
-    const ficheiros = await resposta.json();
-
-    if(!Array.isArray(ficheiros)){
-      throw new Error("Resposta inesperada do GitHub.");
-    }
-
-    const imagens = ficheiros
-      .filter(f =>
-        f.type === "file" &&
-        extensoesPermitidas.test(f.name) &&
-        f.download_url
-      )
-      .sort((a,b) => a.name.localeCompare(b.name))
-      .map(f => f.download_url);
-
-    criarCarrossel(carrossel, tipo, imagens);
-
-  }catch(erro){
-    console.error(`Erro ao carregar ${pasta}:`, erro);
-    mostrarMensagem(
-      carrossel,
-      "Não foi possível carregar as fotografias. Verifique o repositório e o nome da pasta."
-    );
-    contador.textContent = "";
-  }
-}
-
-/* INICIALIZAR OS TRÊS CARROSSÉIS */
-document.querySelectorAll(".carousel").forEach(carrossel => {
-  const tipo = carrossel.dataset.carousel;
-  carregarImagens(carrossel, tipo, pastas[tipo]);
-});
-</script>
-
+  </script>
 </body>
 </html>
