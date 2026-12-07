@@ -678,12 +678,6 @@ h3 {
   text-align: left;
 }
 
-.info-card__icon {
-  font-size: 1.35rem;
-  line-height: 1;
-  color: var(--terracotta);
-}
-
 .info-card h3 {
   font-size: clamp(1.15rem, 1.5vw, 1.45rem);
   text-transform: none;
